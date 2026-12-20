@@ -30,12 +30,12 @@
   text-align: right;
 }
 
-.portfolio--p5 {
+.portfolio--canvas {
   grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
 }
 
 @media (min-width: 800px) {
-  .portfolio--p5 {
+  .portfolio--canvas {
     grid-template-columns: repeat(auto-fill, minmax(25px, 150px));
   }
 }

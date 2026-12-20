@@ -52,10 +52,8 @@
   position: absolute;
   top: -1.2em;
   right: 0.1em;
-
   border: 0;
   background-color: transparent;
-
   font-size: 3em;
   width: 1em;
   height: 1em;
@@ -147,17 +145,24 @@
 
 .hero {
   display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 1em 0.5em;
-  background-image: url(../images/img6s.jpg);
+  background-image: url(/images/img6s.jpg);
   background-size: 100%;
   background-position: bottom;
 }
 
 .hero__item {
-  padding: 0.5em;
-  color: black;
-  background-color: white;
-  box-shadow: 0 5px 1px rgba(0, 0, 0, 0.1);
+  padding: 0 0.5em;
+  color: white;
+  text-transform: uppercase;
+  border: 1px solid white;
+  border-radius: 0.5em;
+}
+
+.hero__item h2 {
+  margin: 0;
 }
 
 @media (min-width: 550px) {
