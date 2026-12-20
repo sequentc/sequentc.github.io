@@ -11,7 +11,7 @@
   grid-column: span 2;
 }
 
-.portfolio > figure {
+.portfolio>figure {
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -31,5 +31,11 @@
 }
 
 .portfolio--p5 {
-  grid-template-columns: repeat(auto-fill, minmax(25px, 150px));
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+}
+
+@media (min-width: 800px) {
+  .portfolio--p5 {
+    grid-template-columns: repeat(auto-fill, minmax(25px, 150px));
+  }
 }
