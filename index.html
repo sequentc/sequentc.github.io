@@ -1,1 +1,213 @@
-<h1>HELLO, SEQUENTC</h1>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORREST MONTES</title>
+  <link rel="stylesheet" href="./css/reset-global.css" />
+  <link rel="stylesheet" href="./css/site.css" />
+  <link rel="stylesheet" href="./css/canvas-all.css" />
+  <link rel="stylesheet" href="./css/paper-rock-scissors.css" />
+  <link rel="stylesheet" href="./css/home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <script type="module">
+    var button = document.getElementById("toggle-menu");
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+      var menu = document.getElementById("main-menu");
+      menu.classList.toggle("is-open");
+    });
+  </script>
+</head>
+
+<body>
+  <header id="header" class="page-header">
+    <div class="title">
+      <h1>Forrest Montes</h1>
+      <div class="title-sm"><a href="#">Resume</a></div>
+    </div>
+  </header>
+
+  <nav class="menu" id="main-menu">
+    <button class="menu-toggle" id="toggle-menu">toggle menu</button>
+    <div class="menu-dropdown">
+      <ul class="nav-menu">
+        <li><a href="/">home</a></li>
+        <li><a href="/#canvas">canvas</a></li>
+        <li><a href="/#p5">p5</a></li>
+        <li><a href="/#sandbox-css">css</a></li>
+        <li><a href="/#components">components</a></li>
+        <li><a href="/#reference-css">css notes</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <aside id="hero" class="hero">
+    <div class="hero__item">
+      <a href="#">Contact</a>
+    </div>
+  </aside>
+
+  <main class="main"><!--https://picsum.photos/800/600?random=1-->
+
+    <!-- Portfolio Grid -->
+    <h2>CSS Grid</h2>
+    <div class="portfolio">
+      <figure class="featured">
+        <img src="./images/img-800x600/536-800x600.jpg" alt="536-800x600">
+        <figcaption>536-800x600</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/img-800x600/46-800x600.jpg" alt="46-800x600">
+        <figcaption>46-800x600</figcaption>
+      </figure>
+      <figure class="featured">
+        <img src="./images/img-800x600/608-800x600.jpg" alt="608-800x600">
+        <figcaption>608-800x600</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/img-800x600/38-800x600.jpg" alt="38-800x600">
+        <figcaption>38-800x600</figcaption>
+      </figure>
+      <figure class="featured">
+        <img src="./images/img-800x600/902-800x600.jpg" alt="902-800x600">
+        <figcaption>902-800x600</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/img-800x600/25-800x600.jpg" alt="25-800x600">
+        <figcaption>25-800x600</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/img-800x600/1014-800x600.jpg" alt="1014-800x600">
+        <figcaption>1014-800x600</figcaption>
+      </figure>
+    </div>
+
+    <!-- CANVAS IMAGE SLIDER -->
+    <h2>Image Slideshow in Canvas</h2>
+    <canvas id="photo-canvas" class="photo-canvas" width="800" height="532"></canvas>
+    <input type="range" id="slider" class="photo-slider" min="0" max="11200" step="1" value="0">
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const canvas = document.getElementById("photo-canvas");
+        const slider = document.getElementById("slider");
+
+        /** @type {CanvasRenderingContext2D} */
+        const context = canvas.getContext("2d");
+
+        const photos = [];
+        let x = 0;
+        let indexToBlit = 0;
+        let offset = 0;
+
+        canvas.width = 800; //window.innerWidth - 70;
+        canvas.height = 532;
+
+        for (let i = 1; i < 16; i++) {
+          const img = new Image();
+          img.src = "./images/img8x6/p" + i + ".jpg";
+          photos.push(img);
+        }
+
+        function draw() {
+          x += (slider.value - x) * 0.1;
+          indexToBlit = Math.floor(x / canvas.width);
+          offset = x % canvas.width;
+          context.drawImage(
+            photos[indexToBlit],
+            offset,
+            0,
+            canvas.width - offset,
+            canvas.height,
+            0,
+            0,
+            canvas.width - offset,
+            canvas.height,
+          );
+          context.drawImage(
+            photos[indexToBlit + 1],
+            0,
+            0,
+            canvas.width,
+            canvas.height,
+            canvas.width - offset,
+            0,
+            canvas.width,
+            canvas.height,
+          );
+        }
+        setInterval(draw, 16); // ~60fps
+      });
+    </script>
+
+    <h2>Canvas Art</h2>
+    <div class="portfolio portfolio--p5">
+      <figure class="featured">
+        <img src="./images/dots/dots-4x4-5.png" alt="dots!">
+        <figcaption>0</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/dots/dots-2x2-1.png" alt="dots!">
+        <figcaption>1</figcaption>
+      </figure>
+      <figure class="featured">
+        <img src="./images/dots/dots-4x4-1.png" alt="dots!">
+        <figcaption>2</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/dots/dots-2x2-3.png" alt="dots!">
+        <figcaption>3</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/dots/dots-2x2-4.png" alt="dots!">
+        <figcaption>4</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/dots/dots-2x2-5.png" alt="dots!">
+        <figcaption>5</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/dots/dots-2x2-6.png" alt="dots!">
+        <figcaption>6</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/dots/dots-2x2-7.png" alt="dots!">
+        <figcaption>7</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/dots/dots-2x2-8.png" alt="dots!">
+        <figcaption>8</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/dots/dots-2x2-9.png" alt="dots!">
+        <figcaption>9</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/dots/dots-2x2-10.png" alt="dots!">
+        <figcaption>10</figcaption>
+      </figure>
+      <figure>
+        <img src="./images/dots/dots-2x2-11.png" alt="dots!">
+        <figcaption>11</figcaption>
+      </figure>
+    </div>
+
+    <!--  (^_^) BUTTONS  -->
+    <h2>Buttons</h2>
+    <div class="prs-btns">
+      <button class="prs-btn">
+        <i class="fa fa-hand-paper-o fa-stomper prs-btn-text" aria-hidden="true"></i>
+      </button>
+      <button class="prs-btn">
+        <i class="fa fa-hand-rock-o fa-stomper prs-btn-text" aria-hidden="true"></i>
+      </button>
+      <button class="prs-btn">
+        <i class="fa fa-hand-scissors-o prs-btn-text" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <h2>Boombap</h2>
+  </main>
+</body>

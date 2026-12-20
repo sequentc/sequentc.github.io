@@ -1,0 +1,39 @@
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: unset;
+  }
+
+  img {
+    display: block;
+  }
+}
+
+@layer global {
+  :root {
+    font-size: clamp(0.875em, 0.5svw + 0.6em, 1.125em);
+  }
+
+  body {
+    font-family: Helvetica, Arial, sans-serif;
+    background-color: white;
+  }
+
+  a:any-link {
+    color: #1476b8;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  a:active {
+    color: #b81414;
+  }
+}

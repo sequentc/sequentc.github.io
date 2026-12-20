@@ -1,0 +1,38 @@
+.prs-btns {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 10px;
+  column-gap: 25px;
+}
+
+.prs-btns button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: white;
+  color: #1c75bc;
+  border: 1px solid black;
+  border-radius: 5px;
+  box-shadow: 2px 2px 0 black;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  transition-duration: 0.1s;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 2em;
+}
+
+/* .prs-btns button:hover {
+  color: #ec2027;
+} */
+
+.prs-btns button:active {
+  color: #ec2027;
+  box-shadow: 0 0 0 black;
+  transform: translate(1px, 1px);
+}
